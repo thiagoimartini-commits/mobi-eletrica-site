@@ -14,7 +14,7 @@ import { SiteSettings } from './globals/SiteSettings'
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 export default buildConfig({
   secret: process.env.PAYLOAD_SECRET || 'unconfigured-cms-routes-are-disabled',
-  db: postgresAdapter({pool:{connectionString:process.env.DATABASE_URL || ''},push:process.env.NODE_ENV !== 'production'}),
+  db: postgresAdapter({pool:{connectionString:process.env.DATABASE_URL || ''},push:false,migrationDir:path.resolve(dirname,'migrations')}),
   editor: lexicalEditor(),
   collections:[Users,Posts,Media,FormSubmissions,NotificationRecipients],
   globals:[SiteSettings],
