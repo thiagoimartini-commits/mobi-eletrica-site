@@ -1,0 +1,6 @@
+import { Heading } from '@/components/ui/Heading'
+import { Text } from '@/components/ui/Text'
+import { Card } from '@/components/ui/Card'
+import s from './WelcomeDashboard.module.css'
+const links=[['✎','Artigos','Escreva e publique novidades.','/admin/collections/posts'],['▧','Biblioteca de mídia','Gerencie imagens no Vercel Blob.','/admin/collections/media'],['☏','Contatos','Acompanhe o atendimento dos leads.','/admin/collections/form-submissions'],['♧','Alertas por email','Escolha quem recebe novos contatos.','/admin/collections/notification-recipients'],['⚙','Configurações','Atualize contatos e dados da empresa.','/admin/globals/site-settings'],['◎','Administradores','Gerencie o acesso ao painel.','/admin/collections/users']]
+export function WelcomeDashboard() {return <div className={s.dashboard} data-theme="light"><Heading as="h2" size="h3">Bem-vindo à Eleva Mobi.</Heading><Text>Seu site começa por aqui. Escolha uma ferramenta para continuar.</Text><div className={s.dashboard__grid}>{links.map(([icon,title,description,href])=><a key={href} href={href}><Card className={s.dashboard__card}><span aria-hidden="true">{icon}</span><Heading as="h3" size="h6">{title}</Heading><Text size="sm">{description}</Text></Card></a>)}</div></div>}

@@ -1,0 +1,4 @@
+.logo { display: inline-flex; align-items: center; gap: var(--size-0-5); color: var(--heading-main); }
+.logo__symbol { width: var(--size-3-5); height: var(--size-2-5); color: var(--heading-accent); }
+.logo__word { font-family: var(--font-family-h5); font-size: var(--font-size-h5); font-weight: var(--font-weight-h5); line-height: var(--font-height-h5); letter-spacing: var(--font-spacing-h5); color: var(--heading-main); }
+.logo__word > span { color: var(--heading-accent); }

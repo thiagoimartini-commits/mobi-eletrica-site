@@ -1,0 +1,2 @@
+.card { background: var(--card-background); border: var(--border-regular) solid var(--card-border); border-radius: var(--radius-md); overflow: hidden; }
+.card--hoverable { will-change: transform; }

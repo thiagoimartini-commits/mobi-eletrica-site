@@ -1,0 +1,6 @@
+.contact_home_layout { display: flex; align-items: center; justify-content: space-between; gap: var(--size-3); }
+.contact_home_content > p:first-child { margin-bottom: var(--size-1-5); }
+.contact_home_content > h2 { margin-bottom: var(--size-1-5); }
+.contact_home_actions { display: grid; gap: var(--size-1); }
+.contact_home_actions > p { display: flex; align-items: center; gap: var(--size-0-5); }
+@media (max-width: 768px) { .contact_home_layout { flex-direction: column; align-items: flex-start; } }

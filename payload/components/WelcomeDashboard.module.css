@@ -1,0 +1,5 @@
+.dashboard { padding: var(--size-2); margin-block: var(--size-2); background: var(--background-one); }
+.dashboard > p { margin-top: var(--size-1); }
+.dashboard__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--size-14), 1fr)); gap: var(--size-1); margin-top: var(--size-2); }
+.dashboard__card { padding: var(--size-1-5); height: 100%; display: grid; gap: var(--size-0-75); }
+.dashboard__card > span { font-family: var(--font-family-h5); font-size: var(--font-size-h5); font-weight: var(--font-weight-h5); line-height: var(--font-height-h5); letter-spacing: var(--font-spacing-h5); color: var(--heading-accent); }

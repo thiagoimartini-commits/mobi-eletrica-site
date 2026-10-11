@@ -1,0 +1,6 @@
+.field { display: grid; gap: var(--size-0-5); }
+.field__label, .field__error { font-family: var(--font-family-text-sm); font-size: var(--font-size-text-sm); font-weight: var(--font-weight-text-sm); line-height: var(--font-height-text-sm); letter-spacing: var(--font-spacing-text-sm); color: var(--heading-main); }
+.field__input { min-width: var(--size-0); width: 100%; padding: var(--size-0-75) var(--size-1); background: var(--form-background); border: var(--border-regular) solid var(--form-border); border-radius: var(--radius-md); font-family: var(--font-family-text-md); font-size: var(--font-size-text-md); font-weight: var(--font-weight-text-md); line-height: var(--font-height-text-md); letter-spacing: var(--font-spacing-text-md); color: var(--form-text); }
+.field__input:focus { border-color: var(--form-border-pressed); color: var(--form-text-pressed); }
+.field__input[type='range'] { padding-inline: var(--size-0); accent-color: var(--heading-accent); cursor: pointer; }
+.field__input[type='checkbox'] { width: var(--size-1-25); height: var(--size-1-25); accent-color: var(--heading-accent); }

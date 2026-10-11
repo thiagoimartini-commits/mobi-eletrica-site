@@ -1,0 +1,9 @@
+.btn__wrap { display: inline-flex; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--size-1); border: var(--border-regular) solid; border-radius: var(--radius-md); cursor: pointer; text-decoration: none; will-change: transform; }
+.btn--primary { background: var(--btn-primary-background); color: var(--btn-primary-text); border-color: var(--btn-primary-border); }
+.btn--secondary { background: var(--btn-secondary-background); color: var(--btn-secondary-text); border-color: var(--btn-secondary-border); }
+.btn--tertiary { background: var(--btn-tertiary-background); color: var(--btn-tertiary-text); border-color: var(--btn-tertiary-border); }
+.btn--sm { padding: var(--size-0-75) var(--size-1); font-family: var(--font-family-text-sm); font-size: var(--font-size-text-sm); font-weight: var(--font-weight-text-sm); line-height: var(--font-height-text-sm); letter-spacing: var(--font-spacing-text-sm); }
+.btn--md { padding: var(--size-1) var(--size-1-5); font-family: var(--font-family-text-md); font-size: var(--font-size-text-md); font-weight: var(--font-weight-text-md); line-height: var(--font-height-text-md); letter-spacing: var(--font-spacing-text-md); }
+.btn--lg { padding: var(--size-1-25) var(--size-2); font-family: var(--font-family-text-lg); font-size: var(--font-size-text-lg); font-weight: var(--font-weight-text-lg); line-height: var(--font-height-text-lg); letter-spacing: var(--font-spacing-text-lg); }
+.btn:disabled { cursor: wait; opacity: .6; }

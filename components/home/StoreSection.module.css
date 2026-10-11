@@ -1,0 +1,17 @@
+.store_home_layout { display: grid; grid-template-columns: 1fr 1fr; gap: var(--size-6); align-items: stretch; }
+.store_home_content h2 { margin-bottom: var(--size-2); }
+.store_home_content h2 span { color: var(--heading-accent); }
+.store_home_content > p { max-width: calc(var(--size-16) * 1.8); }
+.store_home_steps { list-style: none; display: grid; gap: var(--size-0-75); margin-block: var(--size-2); }
+.store_home_steps li { display: flex; align-items: center; gap: var(--size-0-75); font-family: var(--font-family-text-md); font-size: var(--font-size-text-md); font-weight: var(--font-weight-text-md); line-height: var(--font-height-text-md); letter-spacing: var(--font-spacing-text-md); color: var(--paragraph); }
+.store_home_steps svg { color: var(--heading-accent); flex-shrink: 0; }
+.store_home_address { display: flex; align-items: center; gap: var(--size-1); padding: var(--size-1-25); border: var(--border-regular) solid var(--card-border); border-radius: var(--radius-md); background: var(--card-background); font-style: normal; }
+.store_home_address_icon { display: grid; place-items: center; flex-shrink: 0; width: var(--size-3); height: var(--size-3); border-radius: var(--radius-md); background: var(--btn-primary-background); color: var(--btn-primary-text); }
+.store_home_address > span:last-child { display: grid; font-family: var(--font-family-text-md); font-size: var(--font-size-text-md); font-weight: var(--font-weight-text-md); line-height: var(--font-height-text-md); letter-spacing: var(--font-spacing-text-md); color: var(--paragraph); }
+.store_home_address strong { font-weight: var(--font-weight-h6); color: var(--heading-main); }
+.store_home_actions { display: flex; flex-wrap: wrap; gap: var(--size-1); margin-top: var(--size-2); }
+.store_home_actions a { color: var(--heading-main); }
+.store_home_map { position: relative; min-height: calc(var(--size-16) * 2); border-radius: var(--radius-md); overflow: hidden; background: var(--background-two); }
+.store_home_map iframe { position: absolute; top: var(--size-0); left: var(--size-0); width: 100%; height: 100%; border: var(--size-0); }
+@media (max-width: 1024px) { .store_home_layout { gap: var(--size-3); } }
+@media (max-width: 768px) { .store_home_layout { grid-template-columns: 1fr; } .store_home_map { min-height: calc(var(--size-16) * 1.5); } }

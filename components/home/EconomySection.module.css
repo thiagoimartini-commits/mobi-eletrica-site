@@ -1,0 +1,21 @@
+.economy_home_layout { display: grid; grid-template-columns: 1fr 1fr; gap: var(--size-6); align-items: center; }
+.economy_home_content h2 { margin-bottom: var(--size-2); }
+.economy_home_content h2 span { color: var(--heading-accent); }
+.economy_home_content > p { max-width: calc(var(--size-16) * 1.8); }
+.economy_home_note { margin-top: var(--size-2-5); display: flex; align-items: center; gap: var(--size-1); }
+.economy_home_note > svg { width: var(--size-2-5); height: var(--size-2-5); color: var(--heading-accent); }
+.economy_home_card { padding: var(--size-2-5); }
+.economy_home_bars { display: grid; gap: var(--size-1-5); margin-block: var(--size-2); }
+.economy_home_row { display: grid; gap: var(--size-0-75); }
+.economy_home_row_head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--size-1); }
+.economy_home_row_head > p { display: inline-flex; align-items: center; gap: var(--size-0-5); }
+.economy_home_row_head strong { font-family: var(--font-family-h4); font-size: var(--font-size-h4); font-weight: var(--font-weight-h4); line-height: var(--font-height-h4); letter-spacing: var(--font-spacing-h4); color: var(--heading-main); }
+.economy_home_row[data-electric] strong, .economy_home_row[data-electric] p { color: var(--heading-accent); }
+.economy_home_bar { display: block; height: var(--size-0-5); border-radius: var(--radius-full); background: var(--background-one); overflow: hidden; }
+.economy_home_bar > span { display: block; height: 100%; border-radius: var(--radius-full); background: var(--paragraph); transform: scaleX(max(var(--bar), 0.02)); transform-origin: left center; }
+.economy_home_row[data-electric] .economy_home_bar > span { background: var(--heading-accent); }
+.economy_home_savings { padding-block: var(--size-1-5); border-block: var(--border-regular) solid var(--border); }
+.economy_home_savings h3 { color: var(--heading-accent); margin-top: var(--size-0-75); }
+.economy_home_assumptions { margin-top: var(--size-1-5); }
+@media (max-width: 1024px) { .economy_home_layout { gap: var(--size-2); } .economy_home_card { padding: var(--size-1-5); } }
+@media (max-width: 768px) { .economy_home_layout { grid-template-columns: 1fr; gap: var(--size-3); } }
