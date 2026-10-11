@@ -1,0 +1,5 @@
+.logo { display: inline-flex; align-items: center; gap: 0.625rem; }
+.logo__symbol { width: 3.5rem; height: 2.25rem; color: #548cff; }
+.logo__word { font-family: 'Inter', system-ui, sans-serif; font-size: 1.75rem; font-weight: 600; line-height: 1; letter-spacing: -0.03em; color: var(--theme-elevation-1000); }
+.logo__word > span { color: #548cff; }
+.icon { width: 2rem; height: 1.3rem; color: #548cff; }

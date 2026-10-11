@@ -1,5 +1,16 @@
-.dashboard { padding: var(--size-2); margin-block: var(--size-2); background: var(--background-one); }
-.dashboard > p { margin-top: var(--size-1); }
-.dashboard__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--size-14), 1fr)); gap: var(--size-1); margin-top: var(--size-2); }
-.dashboard__card { padding: var(--size-1-5); height: 100%; display: grid; gap: var(--size-0-75); }
-.dashboard__card > span { font-family: var(--font-family-h5); font-size: var(--font-size-h5); font-weight: var(--font-weight-h5); line-height: var(--font-height-h5); letter-spacing: var(--font-spacing-h5); color: var(--heading-accent); }
+/* Admin chrome: --theme-elevation-* + brand blue hex (exempt from site tokens) */
+.welcome { margin-bottom: 2.5rem; padding: 2.5rem; border-radius: 12px; background: var(--theme-elevation-50); border: 1px solid var(--theme-elevation-100); }
+.welcome__eyebrow { margin: 0 0 1rem; font-size: 0.875rem; color: #548cff; }
+.welcome__heading { margin: 0 0 0.75rem; font-size: 2.75rem; font-weight: 600; line-height: 1; letter-spacing: -0.03em; color: var(--theme-elevation-1000); }
+.welcome__heading span { color: #548cff; }
+.welcome__lead { max-width: 36rem; margin: 0 0 2rem; line-height: 1.5; color: var(--theme-elevation-500); }
+.welcome__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; }
+.card { position: relative; display: grid; gap: 0.375rem; padding: 1.25rem; border: 1px solid var(--theme-elevation-150); border-radius: 8px; background: var(--theme-elevation-0); color: inherit; text-decoration: none; transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+.card:hover { border-color: #2463eb; transform: translateY(-2px); box-shadow: 0 12px 24px -12px rgb(0 0 0 / .45); text-decoration: none; }
+.card__icon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-bottom: 0.5rem; border-radius: 8px; background: #2463eb; color: #f9f9f9; }
+.card__icon svg { width: 1.25rem; height: 1.25rem; }
+.card__title { font-weight: 600; color: var(--theme-elevation-1000); }
+.card__desc { font-size: 0.875rem; line-height: 1.45; color: var(--theme-elevation-500); }
+.card__arrow { position: absolute; top: 1.25rem; right: 1.25rem; color: var(--theme-elevation-400); transition: color .2s ease, transform .2s ease; }
+.card:hover .card__arrow { color: #548cff; transform: translateX(3px); }
+@media (max-width: 768px) { .welcome { padding: 1.5rem; } .welcome__heading { font-size: 2rem; } }

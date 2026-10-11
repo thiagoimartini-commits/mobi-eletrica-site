@@ -1,0 +1,40 @@
+/* Admin chrome: Eleva Mobi look. Exempt from site tokens (see design-system payload-admin standard).
+   Unlayered rules here beat Payload's @layer payload-default. */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/inter-400.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/inter-500.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/inter-600.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/inter-700.ttf') format('truetype'); }
+
+/* Neutral scale matching the site (dark bg #141414 = base-900, cards #1A1A1A = base-850) */
+:root {
+  --color-base-0: #ffffff; --color-base-50: #f9f9f9; --color-base-100: #f2f2f2; --color-base-150: #e6e6e6;
+  --color-base-200: #d4d4d4; --color-base-250: #c4c4c4; --color-base-300: #b3b3b3; --color-base-350: #a3a3a3;
+  --color-base-400: #999999; --color-base-450: #808080; --color-base-500: #666666; --color-base-550: #5a5a5a;
+  --color-base-600: #4a4a4a; --color-base-650: #3d3d3d; --color-base-700: #333333; --color-base-750: #2a2a2a;
+  --color-base-800: #222222; --color-base-850: #1a1a1a; --color-base-900: #141414; --color-base-950: #0f0f0f;
+  --color-base-1000: #0a0a0a;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --style-radius-s: 8px; --style-radius-m: 8px; --style-radius-l: 12px;
+}
+
+/* Brand blue primary actions */
+.btn--style-primary { --bg-color: #2463eb; --hover-bg: #193fa0; --color: #f9f9f9; --hover-color: #f9f9f9; }
+.btn { transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease; }
+.btn--style-primary:hover { transform: translateY(-1px); }
+a { text-underline-offset: 3px; }
+input:focus, textarea:focus, .react-select .rs__control--is-focused { border-color: #548cff !important; box-shadow: 0 0 0 3px rgb(36 99 235 / .25) !important; }
+
+/* Login / first user / forgot password: form on the left, hero photo on the right (like the site hero) */
+.template-minimal { position: relative; }
+.template-minimal h1 { font-weight: 600; letter-spacing: -0.03em; }
+@media (min-width: 1024px) {
+  .template-minimal { padding-right: calc(50% + 1.5rem); }
+  .template-minimal::after { content: ''; position: fixed; top: 0; right: 0; bottom: 0; width: 50%; background: url('/images/hero.jpg') 47% center / cover no-repeat; }
+}
+
+/* Sidebar polish */
+.nav__link { gap: 0.5rem; padding-block: 0.5rem !important; padding-inline: 0.625rem !important; border-radius: 8px; transition: background-color .15s ease, color .15s ease; }
+.nav__link, .nav__link:hover, .nav__link:focus { text-decoration: none; }
+.nav__link:hover { background-color: var(--theme-elevation-100); color: var(--theme-elevation-1000); }
+.nav__link:has(.nav__link-indicator) { background-color: var(--theme-elevation-100); color: var(--theme-elevation-1000); box-shadow: inset 3px 0 0 #2463eb; }
+.nav__link-indicator { display: none; }

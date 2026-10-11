@@ -18,7 +18,7 @@ export default buildConfig({
   editor: lexicalEditor(),
   collections:[Users,Posts,Media,FormSubmissions,NotificationRecipients],
   globals:[SiteSettings],
-  admin:{user:'users',meta:{titleSuffix:' | Eleva Mobi'},importMap:{baseDir:path.resolve(dirname,'..')},components:{beforeDashboard:['@/payload/components/WelcomeDashboard#WelcomeDashboard']}},
+  admin:{user:'users',meta:{titleSuffix:' | Eleva Mobi'},importMap:{baseDir:path.resolve(dirname,'..')},theme:'dark',components:{beforeDashboard:['@/payload/components/WelcomeDashboard#WelcomeDashboard'],graphics:{Logo:'@/payload/components/AdminGraphics#AdminLogo',Icon:'@/payload/components/AdminGraphics#AdminIcon'}},dashboard:{widgets:[],defaultLayout:[]}},
   i18n:{supportedLanguages:{pt},fallbackLanguage:'pt'},
   plugins:[vercelBlobStorage({enabled:Boolean(process.env.BLOB_READ_WRITE_TOKEN),alwaysInsertFields:true,addRandomSuffix:true,collections:{media:true},token:process.env.BLOB_READ_WRITE_TOKEN || ''})],
   typescript:{outputFile:path.resolve(dirname,'payload-types.ts')},
