@@ -1,7 +1,7 @@
 'use client'
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
-import { useGSAP } from '@/hooks/useGSAP'
+import { gsap } from '@/lib/gsap'
 import { Section } from '@/components/layout/Section'
 import { Container } from '@/components/layout/Container'
 import { Heading } from '@/components/ui/Heading'
@@ -13,36 +13,36 @@ import s from './ModelsSection.module.css'
 export function ModelsSection({ site = defaultSite }: { site?: SiteInfo }) {
   const [selected, setSelected] = useState<(typeof products)[number] | null>(null)
   const dialog = useRef<HTMLDialogElement>(null)
-  const ref = useRef<HTMLElement>(null)
-  useGSAP(({ gsap }) => {
-    const panels = gsap.utils.toArray<HTMLElement>('[data-panel]', ref.current)
-    const off = panels.map(panel => {
-      const img = panel.querySelector('img'), chip = panel.lastElementChild
-      const enter = () => { gsap.to(img, { scale: 1.06, duration: .9, ease: 'power3.out' }); gsap.to(chip, { y: -6, duration: .6, ease: 'power3.out' }) }
-      const leave = () => { gsap.to(img, { scale: 1, duration: .9, ease: 'power3.out' }); gsap.to(chip, { y: 0, duration: .6, ease: 'power3.out' }) }
-      panel.addEventListener('mouseenter', enter); panel.addEventListener('mouseleave', leave)
-      return () => { panel.removeEventListener('mouseenter', enter); panel.removeEventListener('mouseleave', leave) }
-    })
-    return () => off.forEach(fn => fn())
-  })
+  const motion = () => !matchMedia('(prefers-reduced-motion: reduce)').matches
   useEffect(() => {
     if (!selected) return
     const el = dialog.current
     el?.showModal()
     const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    if (el && motion()) {
+      gsap.fromTo(el, { opacity: 0, y: 60, scale: .96 }, { opacity: 1, y: 0, scale: 1, duration: .9, ease: 'expo.out' })
+      gsap.fromTo(el.querySelector('[data-dialog-photo]'), { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'expo.inOut' })
+      gsap.from(el.querySelectorAll('[data-dialog-photo] img'), { scale: 1.3, duration: 1.6, ease: 'expo.out' })
+      gsap.from(el.querySelectorAll('[data-dialog-content] > *'), { y: 24, opacity: 0, duration: .8, stagger: .06, delay: .2, ease: 'expo.out' })
+    }
     return () => { el?.close(); document.body.style.overflow = previous }
   }, [selected])
-  return <Section ref={ref} id="modelos" spacing="lg"><Container><div className={s.models_home_layout}>
+  const close = () => {
+    const el = dialog.current
+    if (!el || !motion()) return setSelected(null)
+    gsap.to(el, { opacity: 0, y: 40, scale: .97, duration: .45, ease: 'power3.in', onComplete: () => { gsap.set(el, { clearProps: 'all' }); setSelected(null) } })
+  }
+  return <Section id="modelos" spacing="lg"><Container><div className={s.models_home_layout}>
     <div className={s.models_home_content} data-reveal>
       <Heading size="h3">Um novo jeito<br/>de <span>chegar lá.</span></Heading>
       <Text>Cada rotina pede uma companhia. Descubra a elétrica que combina com a sua.</Text>
       <Button href={site.whatsapp} target="_blank" rel="noopener noreferrer" variant="tertiary" size="sm" className={s.models_home_help}>Ainda em dúvida? Fale com a equipe <Icon name="arrow"/></Button>
     </div>
     <div className={s.models_home_grid}>{products.map(p => <article key={p.id} className={s.models_home_item} data-reveal>
-      <div className={s.models_home_panel} data-panel>
-        <Image src={p.image} alt={p.alt} fill sizes="(max-width: 768px) 100vw, 30vw" className={s.models_home_image}/>
-        <div className={s.models_home_chip} data-theme="light">
+      <div className={s.models_home_panel} data-img>
+        <Image src={p.image} alt={p.alt} fill sizes="(max-width: 768px) 85vw, 30vw" placeholder="blur" className={s.models_home_image}/>
+        <div className={s.models_home_chip} data-theme="light" data-float>
           <span className={s.models_home_chip_icon}><Icon name="bolt"/></span>
           <span className={s.models_home_chip_text}><strong>{p.name}</strong><span><i/>{p.category === 'Bikes' ? 'E-bike' : 'Scooter'}</span></span>
           <button type="button" onClick={() => setSelected(p)} aria-label={`Ver detalhes da ${p.name}`}>Detalhes</button>
@@ -51,6 +51,6 @@ export function ModelsSection({ site = defaultSite }: { site?: SiteInfo }) {
       <Heading as="h3" size="h6">{p.label}</Heading>
       <Text>{p.description}</Text>
     </article>)}</div>
-    <dialog ref={dialog} className={s.models_home_dialog} onCancel={()=>setSelected(null)} onClick={e=>{if(e.target===e.currentTarget)setSelected(null)}} aria-labelledby="model-title" data-theme="light">{selected && <div className={s.models_home_dialog_inner}><div className={s.models_home_dialog_photo}><Image src={selected.image} alt={selected.alt} fill sizes="(max-width: 768px) 90vw, 40vw"/></div><div className={s.models_home_dialog_content}><div className={s.models_home_close}><Button onClick={()=>setSelected(null)} size="sm" variant="secondary" aria-label="Fechar detalhes"><Icon name="close"/></Button></div><Text size="sm">{selected.category.toUpperCase()} / ELEVA MOBI</Text><Heading id="model-title" size="h3">{selected.name}</Heading><Text>{selected.description}</Text><ul>{selected.details.map(detail=><li key={detail}><Icon name="check"/>{detail}</li>)}</ul><Text size="sm">Consulte com a equipe os valores, as cores, a disponibilidade e a ficha técnica da versão desejada.</Text><Button href={site.whatsapp} target="_blank" rel="noopener noreferrer">Tenho interesse <Icon name="chat"/></Button><a href={selected.source} target="_blank" rel="noopener noreferrer" className={s.models_home_source}>Ver no Instagram da Mobi ↗</a></div></div>}</dialog>
+    <dialog ref={dialog} className={s.models_home_dialog} onCancel={e=>{e.preventDefault();close()}} onClick={e=>{if(e.target===e.currentTarget)close()}} aria-labelledby="model-title" data-theme="light">{selected && <div className={s.models_home_dialog_inner}><div className={s.models_home_dialog_photo} data-dialog-photo><Image src={selected.image} alt={selected.alt} fill sizes="(max-width: 768px) 90vw, 40vw" placeholder="blur"/></div><div className={s.models_home_dialog_content} data-dialog-content><div className={s.models_home_close}><Button onClick={close} size="sm" variant="secondary" aria-label="Fechar detalhes"><Icon name="close"/></Button></div><Text size="sm">{selected.category.toUpperCase()} / ELEVA MOBI</Text><Heading id="model-title" size="h3">{selected.name}</Heading><Text>{selected.description}</Text><ul>{selected.details.map(detail=><li key={detail}><Icon name="check"/>{detail}</li>)}</ul><Text size="sm">Consulte com a equipe os valores, as cores, a disponibilidade e a ficha técnica da versão desejada.</Text><Button href={site.whatsapp} target="_blank" rel="noopener noreferrer">Tenho interesse <Icon name="chat"/></Button><a href={selected.source} target="_blank" rel="noopener noreferrer" className={s.models_home_source}>Ver no Instagram da Mobi ↗</a></div></div>}</dialog>
   </div></Container></Section>
 }

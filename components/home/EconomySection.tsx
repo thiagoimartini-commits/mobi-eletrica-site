@@ -22,10 +22,10 @@ export function EconomySection() {
     <Card className={s.economy_home_card} data-reveal>
       <Text size="sm">GASTO MÉDIO POR MÊS · {km} KM/DIA</Text>
       <div className={s.economy_home_bars}>
-        <div className={s.economy_home_row}><div className={s.economy_home_row_head}><Text size="sm">Carro a gasolina</Text><strong>{brl(car)}</strong></div><span className={s.economy_home_bar}><span data-bar style={{ '--bar': 1 } as React.CSSProperties}/></span></div>
-        <div className={s.economy_home_row} data-electric><div className={s.economy_home_row_head}><Text size="sm"><Icon name="bolt"/> Elétrica</Text><strong>{brl(electric)}</strong></div><span className={s.economy_home_bar}><span data-bar style={{ '--bar': electric / car } as React.CSSProperties}/></span></div>
+        <div className={s.economy_home_row}><div className={s.economy_home_row_head}><Text size="sm">Carro a gasolina</Text><strong data-count={Math.round(car)}>{brl(car)}</strong></div><span className={s.economy_home_bar}><span data-bar style={{ '--bar': 1 } as React.CSSProperties}/></span></div>
+        <div className={s.economy_home_row} data-electric><div className={s.economy_home_row_head}><Text size="sm"><Icon name="bolt"/> Elétrica</Text><strong data-count={Math.round(electric)}>{brl(electric)}</strong></div><span className={s.economy_home_bar}><span data-bar style={{ '--bar': electric / car } as React.CSSProperties}/></span></div>
       </div>
-      <div className={s.economy_home_savings}><Text size="sm">ECONOMIA MÉDIA EM UM ANO</Text><Heading as="h3" size="h2">{brl((car - electric) * 12)}</Heading></div>
+      <div className={s.economy_home_savings}><Text size="sm">ECONOMIA MÉDIA EM UM ANO</Text><Heading as="h3" size="h2" data-count={Math.round((car - electric) * 12)}>{brl((car - electric) * 12)}</Heading></div>
       <Text size="sm" className={s.economy_home_assumptions}>Estimativa com {days} dias por mês, carro de {carKmL} km/l e elétrica com consumo de {whKm} Wh/km. Gasolina a R$ {gas.toLocaleString('pt-BR')}/l (média ANP em Florianópolis, jul/2026) e energia a R$ {energy.toLocaleString('pt-BR')}/kWh (média de contas Celesc 2026). Não inclui compra, manutenção, seguro ou estacionamento. O consumo real depende do modelo e do uso.</Text>
     </Card>
   </div></Container></Section>

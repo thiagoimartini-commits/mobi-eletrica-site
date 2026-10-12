@@ -10,8 +10,9 @@ export function Button({ variant = 'primary', size = 'md', className, children, 
   useGSAP(({ gsap }) => {
     const el = ref.current?.firstElementChild
     if (!el) return
-    const enter = () => gsap.to(el, { y: -2, duration: .2, overwrite: true })
-    const leave = () => gsap.to(el, { y: 0, duration: .2, overwrite: true })
+    const icon = el.querySelector('svg')
+    const enter = () => { gsap.to(el, { y: -2, duration: .4, ease: 'expo.out', overwrite: 'auto' }); if (icon) gsap.to(icon, { x: 4, duration: .5, ease: 'expo.out' }) }
+    const leave = () => { gsap.to(el, { y: 0, duration: .5, ease: 'expo.out', overwrite: 'auto' }); if (icon) gsap.to(icon, { x: 0, duration: .5, ease: 'expo.out' }) }
     el.addEventListener('mouseenter', enter); el.addEventListener('mouseleave', leave)
     return () => { el.removeEventListener('mouseenter', enter); el.removeEventListener('mouseleave', leave) }
   })

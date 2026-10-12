@@ -23,7 +23,7 @@ export function StoreSection({ site = defaultSite }: { site?: SiteInfo }) {
         <Button href={`https://www.google.com/maps/dir/?api=1&destination=${query}`} target="_blank" rel="noopener noreferrer" variant="secondary">Como chegar <Icon name="diagonal"/></Button>
       </div>
     </div>
-    <div className={s.store_home_map} data-reveal>
+    <div className={s.store_home_map} data-img>
       <iframe src={`https://www.google.com/maps?q=${query}&output=embed`} title={`Mapa da loja ${site.name}: ${site.address.replace(/\n/g, ', ')}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade"/>
     </div>
   </div></Container></Section>

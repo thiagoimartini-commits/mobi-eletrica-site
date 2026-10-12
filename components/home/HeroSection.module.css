@@ -7,6 +7,7 @@
 .hero_home_actions { display: flex; }
 .hero_home_visual { position: absolute; top: var(--size-0); right: var(--size-0); bottom: var(--size-0); left: 50%; }
 .hero_home_photo { position: absolute; top: var(--size-0); right: var(--size-0); bottom: var(--size-0); left: var(--size-0); overflow: hidden; }
+.hero_home_photo_inner { position: absolute; top: calc(var(--size-5) * -1); right: var(--size-0); bottom: calc(var(--size-5) * -1); left: var(--size-0); }
 .hero_home_image { object-fit: cover; object-position: 47% center; }
 
 .hero_home_cards { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: calc(var(--size-16) + var(--size-5)); display: grid; gap: var(--size-0-5); background: var(--transparent); }

@@ -1,0 +1,6 @@
+.intro { position: fixed; top: var(--size-0); right: var(--size-0); bottom: var(--size-0); left: var(--size-0); z-index: var(--z-toast); display: grid; place-items: center; background: var(--background-one); }
+.intro_mark { display: flex; align-items: center; gap: var(--size-1); overflow: hidden; }
+.intro_symbol { width: var(--size-6); height: var(--size-4); color: var(--heading-accent); }
+.intro_word { font-family: var(--font-family-h3); font-size: var(--font-size-h3); font-weight: var(--font-weight-h3); line-height: var(--font-height-h3); letter-spacing: var(--font-spacing-h3); color: var(--heading-main); }
+.intro_word > span { color: var(--heading-accent); }
+@media (prefers-reduced-motion: reduce) { .intro { display: none; } }
