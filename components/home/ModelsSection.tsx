@@ -12,7 +12,10 @@ import { products, site as defaultSite, type SiteInfo } from '@/lib/site'
 import s from './ModelsSection.module.css'
 export function ModelsSection({ site = defaultSite }: { site?: SiteInfo }) {
   const [selected, setSelected] = useState<(typeof products)[number] | null>(null)
+  const [photo, setPhoto] = useState(0)
   const dialog = useRef<HTMLDialogElement>(null)
+  const photos = selected ? [selected.image, ...selected.gallery] : []
+  const step = (delta: number) => setPhoto(i => (i + delta + photos.length) % photos.length)
   const motion = () => !matchMedia('(prefers-reduced-motion: reduce)').matches
   useEffect(() => {
     if (!selected) return
@@ -28,6 +31,10 @@ export function ModelsSection({ site = defaultSite }: { site?: SiteInfo }) {
     }
     return () => { el?.close(); document.body.style.overflow = previous }
   }, [selected])
+  useEffect(() => {
+    const img = dialog.current?.querySelector('[data-dialog-photo] img')
+    if (photo && img && motion()) gsap.fromTo(img, { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1, duration: .6, ease: 'expo.out' })
+  }, [photo])
   const close = () => {
     const el = dialog.current
     if (!el || !motion()) return setSelected(null)
@@ -45,12 +52,12 @@ export function ModelsSection({ site = defaultSite }: { site?: SiteInfo }) {
         <div className={s.models_home_chip} data-theme="light" data-float>
           <span className={s.models_home_chip_icon}><Icon name="bolt"/></span>
           <span className={s.models_home_chip_text}><strong>{p.name}</strong><span><i/>{p.category === 'Bikes' ? 'E-bike' : 'Scooter'}</span></span>
-          <button type="button" onClick={() => setSelected(p)} aria-label={`Ver detalhes da ${p.name}`}>Detalhes</button>
+          <button type="button" onClick={() => { setPhoto(0); setSelected(p) }} aria-label={`Ver detalhes da ${p.name}`}>Detalhes</button>
         </div>
       </div>
       <Heading as="h3" size="h6">{p.label}</Heading>
       <Text>{p.description}</Text>
     </article>)}</div>
-    <dialog ref={dialog} className={s.models_home_dialog} onCancel={e=>{e.preventDefault();close()}} onClick={e=>{if(e.target===e.currentTarget)close()}} aria-labelledby="model-title" data-theme="light">{selected && <div className={s.models_home_dialog_inner}><div className={s.models_home_dialog_photo} data-dialog-photo><Image src={selected.image} alt={selected.alt} fill sizes="(max-width: 768px) 90vw, 40vw" placeholder="blur"/></div><div className={s.models_home_dialog_content} data-dialog-content><div className={s.models_home_close}><Button onClick={close} size="sm" variant="secondary" aria-label="Fechar detalhes"><Icon name="close"/></Button></div><Text size="sm">{selected.category.toUpperCase()} / ELEVA MOBI</Text><Heading id="model-title" size="h3">{selected.name}</Heading><Text>{selected.description}</Text><ul>{selected.details.map(detail=><li key={detail}><Icon name="check"/>{detail}</li>)}</ul><Text size="sm">Consulte com a equipe os valores, as cores, a disponibilidade e a ficha técnica da versão desejada.</Text><Button href={site.whatsapp} target="_blank" rel="noopener noreferrer">Tenho interesse <Icon name="chat"/></Button><a href={selected.source} target="_blank" rel="noopener noreferrer" className={s.models_home_source}>Ver no Instagram da Mobi ↗</a></div></div>}</dialog>
+    <dialog ref={dialog} className={s.models_home_dialog} onCancel={e=>{e.preventDefault();close()}} onKeyDown={e=>{if(photos.length>1&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))step(e.key==='ArrowLeft'?-1:1)}} onClick={e=>{if(e.target===e.currentTarget)close()}} aria-labelledby="model-title" data-theme="light">{selected && <div className={s.models_home_dialog_inner}><div className={s.models_home_dialog_photo} data-dialog-photo><Image key={photo} src={photos[photo]} alt={photo ? `${selected.name}, foto ${photo + 1} de ${photos.length}` : selected.alt} fill sizes="(max-width: 768px) 90vw, 40vw" placeholder={photo ? 'empty' : 'blur'}/>{photos.length > 1 && <div className={s.models_home_dialog_nav}><Button onClick={() => step(-1)} size="sm" variant="secondary" aria-label="Foto anterior"><Icon name="back"/></Button><span className={s.models_home_dialog_count} aria-live="polite">{photo + 1} / {photos.length}</span><Button onClick={() => step(1)} size="sm" variant="secondary" aria-label="Próxima foto"><Icon name="arrow"/></Button></div>}</div><div className={s.models_home_dialog_content} data-dialog-content><div className={s.models_home_close}><Button onClick={close} size="sm" variant="secondary" aria-label="Fechar detalhes"><Icon name="close"/></Button></div><Text size="sm">{selected.category.toUpperCase()} / ELEVA MOBI</Text><Heading id="model-title" size="h3">{selected.name}</Heading><Text>{selected.description}</Text><ul>{selected.details.map(detail=><li key={detail}><Icon name="check"/>{detail}</li>)}</ul><Text size="sm">Consulte com a equipe os valores, as cores, a disponibilidade e a ficha técnica da versão desejada.</Text><Button href={site.whatsapp} target="_blank" rel="noopener noreferrer">Tenho interesse <Icon name="chat"/></Button><a href={selected.source} target="_blank" rel="noopener noreferrer" className={s.models_home_source}>Ver no Instagram da Mobi ↗</a></div></div>}</dialog>
   </div></Container></Section>
 }

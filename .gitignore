@@ -8,3 +8,6 @@ node_modules/
 .agents/
 .claude/skills/
 skills-lock.json
+
+# fotos originais (HEIC/DNG); versões web em public/images/models
+public/images/ELEVA/

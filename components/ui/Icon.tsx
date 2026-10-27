@@ -1,9 +1,10 @@
 import type { SVGProps } from 'react'
 import s from './Icon.module.css'
-type Name = 'arrow' | 'diagonal' | 'bolt' | 'pin' | 'instagram' | 'menu' | 'close' | 'plus' | 'check' | 'battery' | 'leaf' | 'chat' | 'sun'
+type Name = 'arrow' | 'back' | 'diagonal' | 'bolt' | 'pin' | 'instagram' | 'menu' | 'close' | 'plus' | 'check' | 'battery' | 'leaf' | 'chat' | 'sun'
 export function Icon({ name, ...props }: SVGProps<SVGSVGElement> & { name: Name }) {
   const paths: Record<Name, React.ReactNode> = {
     arrow: <><path d="M4 12h16M14 6l6 6-6 6" /></>,
+    back: <><path d="M20 12H4M10 6l-6 6 6 6" /></>,
     diagonal: <><path d="M6 18 18 6M6 6h12v12" /></>,
     bolt: <path d="m13 2-9 12h7l-1 8 10-13h-7l1-7Z" />,
     pin: <><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5" /></>,
